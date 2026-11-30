@@ -46,6 +46,13 @@ public class PlayerController : Character
             facing = DirectionUtils.RotateClockwise(facing);
             UpdateRotation();
         }
+        else if (keyboard.rKey.wasPressedThisFrame)
+        {
+            Vector2Int facingPos=gridPosition+DirectionUtils.ToVector(facing);
+            Chest chest= dungeonManager.IsChest(facingPos);
+            if (chest!=null)
+            chest.Open(GetComponent<Inventory>());
+        }
 
         if (keyboard.wKey.wasPressedThisFrame) TryMove(facing);
         else if (keyboard.sKey.wasPressedThisFrame) TryMove(DirectionUtils.Opposite(facing));
