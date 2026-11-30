@@ -32,8 +32,11 @@ public class PlayerController : Character
         if (moveProgress<1)
         {
             moveProgress+=Time.deltaTime*moveSpeed;
-            transform.position=Vector3.Lerp(transform.position,newPosition,moveProgress);
-            transform.rotation=Quaternion.Lerp(transform.rotation,newRotation,moveProgress);
+            transform.position = Vector3.Lerp(transform.position, newPosition, moveProgress);
+            var rotation =  Quaternion.Lerp(transform.rotation, newRotation, moveProgress);
+            transform.rotation = rotation;
+
+            compass.SetRotation(rotation);
         }
         
         var keyboard = Keyboard.current;
