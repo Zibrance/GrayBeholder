@@ -375,7 +375,7 @@ MonoBehaviour:
   cam: {fileID: 284008964}
   playerToFollow: {fileID: 0}
   HeightOffset: 20
-  RotateMiniMap: 1
+  RotateMiniMap: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1433,15 +1433,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14116db563c76c7248e24b6158d1e077, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.04
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14116db563c76c7248e24b6158d1e077, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -8.61
+      value: -8.56
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14116db563c76c7248e24b6158d1e077, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.77
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 14116db563c76c7248e24b6158d1e077, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1902,6 +1902,7 @@ Transform:
   - {fileID: 1149514052}
   - {fileID: 1398790998}
   - {fileID: 709813604}
+  - {fileID: 1426903022}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1398790997
@@ -1995,6 +1996,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1398790997}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1426903022 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+  m_PrefabInstance: {fileID: 1586116157}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1478200314
 GameObject:
   m_ObjectHideFlags: 0
@@ -2107,6 +2113,67 @@ Transform:
   - {fileID: 544945897}
   m_Father: {fileID: 2050809721}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1586116157
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1388021538}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.118
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.219
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_Name
+      value: cryo.scythe2.0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5801e20acf9719510a8915b075b65370, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5801e20acf9719510a8915b075b65370, type: 3}
 --- !u!1 &1746739915
 GameObject:
   m_ObjectHideFlags: 0
