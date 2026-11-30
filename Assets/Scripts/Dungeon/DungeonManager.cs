@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
 public class DungeonManager : MonoBehaviour
 {
     public int width = 100;
@@ -17,7 +19,7 @@ public class DungeonManager : MonoBehaviour
 
 
     [SerializeField] private bool genRoom, genMaze;
-    [SerializeField] private Transform DungeonParent;
+    [SerializeField] private Transform DungeonParent; 
 
 
     void Start()
@@ -33,7 +35,9 @@ public class DungeonManager : MonoBehaviour
         sceneCamera.transform.localRotation = Quaternion.identity;
         sceneCamera.DestroyVolumeStack();
         sceneCamera.DestroyVolumeStack();
-        player.gameObject.SetActive(true);  
+        player.gameObject.SetActive(true);
+
+        FindAnyObjectByType<FollowPlayer>().playerToFollow = player.transform;
     }
 
     private void SpawnDungeon()
