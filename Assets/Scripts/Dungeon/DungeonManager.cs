@@ -83,7 +83,7 @@ public class DungeonManager : MonoBehaviour
                             grid[x, y] = TileType.Floor;
                         }
             }
-
+            Item[] keys=new Item[halls.Count];
             foreach (var room in halls)
             {
 
@@ -95,12 +95,17 @@ public class DungeonManager : MonoBehaviour
                     {
                         if (grid[neighbour.x, neighbour.y] == TileType.Floor)
                         {
+                            if (room.keyNeeded!=null)
+                            grid[roomDoor.x, roomDoor.y]=TileType.LockedDoor;
+                            else
                             grid[roomDoor.x, roomDoor.y] = TileType.Door;
                             doorPlaced = true;
                             break;
                         }
                     }
                 }
+                if (room.hasChest)
+                grid[room.chestCandidate.x, room.chestCandidate.y] = TileType.Chest;
             }
         }
 
@@ -121,6 +126,13 @@ public class DungeonManager : MonoBehaviour
             return false;
 
         return dungeonTiles[pos.x, pos.y].IsWalkable();
+    }
+    public Chest IsChest(Vector2Int pos)
+    {
+        if (pos.x < 0 || pos.x >= width || pos.y < 0 || pos.y >= height)
+            return null;
+
+        return dungeonTiles[pos.x, pos.y].type==TileType.Chest? dungeonTiles[pos.x,pos.y].currentChest.GetComponent<Chest>() : null;
     }
     private List<Room> GenerateRooms(int roomCount, int attempts)
     {
@@ -268,13 +280,17 @@ public class DungeonManager : MonoBehaviour
 
 public class Room
 {
+    public bool hasChest;
+    public Item keyNeeded;
     public RectInt innerBounds;
     public RectInt wallBounds;
     public RectInt outerBounds;
     public List<Vector2Int> doorCandidates;
+    public Vector2Int chestCandidate;
 
     public Room(RectInt bounds)
     {
+        hasChest=Random.value<0.5f;
         doorCandidates = new List<Vector2Int>();
         innerBounds = bounds;
         wallBounds = new RectInt(innerBounds.x - 1, innerBounds.y - 1, innerBounds.width + 2, innerBounds.height + 2);
@@ -294,5 +310,7 @@ public class Room
                 }
             }
         }
+        if (hasChest)
+        chestCandidate=new Vector2Int(innerBounds.x+Random.Range(0,innerBounds.width+1),innerBounds.y+Random.Range(0,innerBounds.height+1));
     }
 }

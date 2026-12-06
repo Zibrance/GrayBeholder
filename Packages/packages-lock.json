@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.nexoe.gamehelper": {
+      "version": "https://github.com/FantasyEdition/GameHelper.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "d4a04b58800e3ae6134e37c78555d90b9368356b"
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.14",
       "depth": 0,
