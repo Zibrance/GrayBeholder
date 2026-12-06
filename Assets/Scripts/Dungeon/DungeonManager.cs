@@ -149,7 +149,7 @@ public class DungeonManager : MonoBehaviour
             {
                 rooms.Add(candidateRoom);
             }
-
+/*
             // add static objects to the room, when room is larger than 3x3
             if (staticObjects.Length > 0
                 && candidateRoom.innerBounds.width > 3 && candidateRoom.innerBounds.height > 3)
@@ -166,7 +166,7 @@ public class DungeonManager : MonoBehaviour
                         Instantiate(staticObject, new Vector3(spawnPosition.x, 0, spawnPosition.y), Quaternion.identity);
                     }
                 }
-            }
+            }*/
 
             if (rooms.Count >= roomCount)
                 break;

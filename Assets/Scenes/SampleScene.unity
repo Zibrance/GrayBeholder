@@ -373,7 +373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowPlayer
   cam: {fileID: 284008964}
-  playerToFollow: {fileID: 0}
+  playerToFollow: {fileID: 1388021538}
   HeightOffset: 20
   RotateMiniMap: 0
 --- !u!1 &330585543
