@@ -1,5 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
 public class DungeonManager : MonoBehaviour
 {
     public int width = 100;
@@ -10,13 +13,13 @@ public class DungeonManager : MonoBehaviour
     private DungeonTile[,] dungeonTiles;
     private bool[,] visited;
     private Stack<Vector2Int> stack;
-
     [SerializeField] private DungeonTile dungeonTile;
     [SerializeField] private PlayerController playerPrefab;
     [SerializeField] private Camera sceneCamera;
 
 
     [SerializeField] private bool genRoom, genMaze;
+    [SerializeField] private Transform DungeonParent; 
 
     // Static objects to spawn in the dungeon
     [SerializeField] private GameObject[] staticObjects;
@@ -27,10 +30,17 @@ public class DungeonManager : MonoBehaviour
         SpawnDungeon();
         var player = Instantiate(playerPrefab);
         player.Initialize(this, entryPoint, FindAnyObjectByType<Compass>());
+        var camaraData = sceneCamera.GetUniversalAdditionalCameraData();
+        camaraData.cameraStack.Add(player.GetComponentInChildren<Camera>());
+
         sceneCamera.transform.SetParent(player.transform);
-        sceneCamera.transform.localPosition = new Vector3(0, 0.9f, -0.6f);
+        sceneCamera.transform.localPosition = new Vector3(0, 0.9f, -0.5f);
         sceneCamera.transform.localRotation = Quaternion.identity;
+        sceneCamera.DestroyVolumeStack();
+        sceneCamera.DestroyVolumeStack();
         player.gameObject.SetActive(true);
+
+        FindAnyObjectByType<FollowPlayer>().playerToFollow = player.transform;
     }
 
     private void SpawnDungeon()
@@ -99,7 +109,7 @@ public class DungeonManager : MonoBehaviour
             for (int y = 0; y < height; y++)
             {
                 Vector3 position = new Vector3(x, 0, y);
-                dungeonTiles[x, y] = Instantiate(dungeonTile, position, Quaternion.identity);
+                dungeonTiles[x, y] = Instantiate(dungeonTile, position, Quaternion.identity, DungeonParent);
                 dungeonTiles[x, y].SetType(grid[x, y]);
             }
         }

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +13,8 @@ public class PlayerController : Character
      float moveProgress=1;
 
     private Compass compass;
+
+    public Camera handsAndWeaponCamara;
 
     public void Initialize(DungeonManager manager, Vector2Int startPosition, Compass uicompass)
     {
@@ -29,8 +32,11 @@ public class PlayerController : Character
         if (moveProgress<1)
         {
             moveProgress+=Time.deltaTime*moveSpeed;
-            transform.position=Vector3.Lerp(transform.position,newPosition,moveProgress);
-            transform.rotation=Quaternion.Lerp(transform.rotation,newRotation,moveProgress);
+            transform.position = Vector3.Lerp(transform.position, newPosition, moveProgress);
+            var rotation =  Quaternion.Lerp(transform.rotation, newRotation, moveProgress);
+            transform.rotation = rotation;
+
+            compass.SetRotation(rotation);
         }
         
         var keyboard = Keyboard.current;
