@@ -1,7 +1,6 @@
-using System;
-using System.Linq;
+
 using GameHelper.Structs;
-using Unity.VisualScripting;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -163,5 +162,14 @@ public class InventoryUI : MonoBehaviour
                         rectTransform.localPosition.x +
                         parent.localPosition.x)) / 880));
         }
+    }
+}
+
+public static class ColorExtensions
+{
+    public static Color WithAlpha(this Color color, float alpha)
+    {
+        color.a = alpha;
+        return color;
     }
 }
